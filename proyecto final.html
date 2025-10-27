@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de evidencias</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --soft-pink: #f5e8e4;
+      --lavender: #e8e3f0;
+      --sage: #d8e3d0;
+      --charcoal: #4a4a4a;
+      --soft-black: #2a2a2a;
+      --accent: #c9a9a6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--soft-pink) 50%, var(--lavender) 100%);
+      background-attachment: fixed;
+      color: var(--soft-black);
+      line-height: 1.7;
+      letter-spacing: 0.2px;
+    }
+
+    .navbar {
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 169, 166, 0.2);
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--soft-black) !important;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: var(--charcoal) !important;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      margin: 0 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem;
+      background: transparent;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      color: var(--soft-black);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+      margin-bottom: 3rem;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      padding: 0.7rem 1.8rem;
+      border: 1px solid var(--accent);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      letter-spacing: 1px;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      border-radius: 25px;
+    }
+
+    .tag:hover {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 7rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--soft-black);
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201, 169, 166, 0.3);
+      border-radius: 20px;
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(201, 169, 166, 0.2);
+    }
+
+    .project-content {
+      padding: 3rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--soft-black);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0px;
+    }
+
+    .project-description {
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      color: var(--charcoal);
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(201, 169, 166, 0.4);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      letter-spacing: 0.5px;
+      font-weight: 400;
+      border-radius: 15px;
+    }
+
+    .btn-view {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #b89693 100%);
+      color: white;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(201, 169, 166, 0.3);
+    }
+
+    .btn-view:hover {
+      background: linear-gradient(135deg, #b89693 0%, var(--accent) 100%);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 169, 166, 0.4);
+    }
+
+    .about-section {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201, 169, 166, 0.3);
+      border-radius: 20px;
+      padding: 5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .about-content {
+      text-align: center;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      line-height: 2.1;
+      font-weight: 300;
+      max-width: 750px;
+      margin: 0 auto 4rem;
+    }
+
+    .skills {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .skill-item {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      padding: 0.8rem 2rem;
+      border: 1px solid rgba(201, 169, 166, 0.4);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(5px);
+      letter-spacing: 1px;
+      font-weight: 400;
+      border-radius: 25px;}
+
+
+    footer {
+      background: #1a2332;
+      color: var(--sand);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 7rem;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: var(--warm-grey);
+      letter-spacing: 0.5px;
+    }
+
+    .modal-content {
+      border: 1px solid var(--sand);
+      border-radius: 0;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--sand);
+      padding: 2.5rem;
+      background: var(--ivory);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--soft-black);
+    }
+
+    .modal-body {
+      padding: 2.5rem;
+      background: white;
+    }
+
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: 1px solid var(--sand);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .nav-link {
+        margin: 0.5rem 0;
+      }
+      
+      .about-section {
+        padding: 3rem 2rem;
+      }
+      
+      .project-content {
+        padding: 2rem;
+      }
+      
+      iframe {
+        height: 400px;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .project-img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">portafolio 🪩</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#acerca">Acerca</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Estudiante de Comercios y Negocios Internacionales</h1>
+      <p>Que en esta clase aprendió a construir experiencias digitales con un código limpio y diseño intencional</p>
+      <div class="hero-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos" class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Proyectos Seleccionados</p>
+      <h2 class="section-title">Trabajo Reciente</h2>
+    </div>
+    
+    <div class="row">
+      
+      <!-- Proyecto 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="thecoffebar.png" class="project-img" alt="The Coffee Bar">
+          <div class="project-content">
+            <h3 class="project-title">The Coffee Bar</h3>
+            <p class="project-description">Interfaz de e-commerce sofisticada para una cafetería especializada. Incluye gestión dinámica del carrito, opciones de personalización e interacciones fluidas.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">Bootstrap</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal1">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="glossier.png" class="project-img" alt="Glossier Inspirado">
+          <div class="project-content">
+            <h3 class="project-title">Glossier Inspirado</h3>
+            <p class="project-description">Landing page minimalista celebrando la estética clean beauty. Diseño responsivo con funcionalidad de carrusel y elementos de formulario elegantes.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">Bootstrap</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal2">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="menuinteractivo.png" class="project-img" alt="Menú Interactivo">
+          <div class="project-content">
+            <h3 class="project-title">Menú Interactivo</h3>
+            <p class="project-description">Interfaz de menú dinámica demostrando manipulación del DOM con JavaScript.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal3">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 - Pokédex -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="pokeapi.png" class="project-img" alt="Pokédex">
+          <div class="project-content">
+            <h3 class="project-title">Pokédex Completa</h3>
+            <p class="project-description">Aplicación interactiva que consume la PokéAPI para mostrar todos los Pokémon con búsqueda, filtros por generación y detalles completos.</p>
+            <div class="project-tags">
+              <span class="project-tag">API REST</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Async/Await</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal4">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 5 - Tienda Demo -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="tienda.png" class="project-img" alt="Tienda Demo">
+          <div class="project-content">
+            <h3 class="project-title">Tienda con APIs Simuladas</h3>
+            <p class="project-description">E-commerce frontend con búsqueda de productos, gestión de inventario y sistema de pago simulado sin backend.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Promises</span>
+              <span class="project-tag">UI/UX</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal5">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 6 - Market Wellness -->
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <img src="marketwellness.png" class="project-img" alt="Market Wellness">
+          <div class="project-content">
+            <h3 class="project-title">Market Wellness</h3>
+            <p class="project-description">Tienda aesthetic de productos wellness con carrito de compras dinámico y animaciones suaves implementadas con JavaScript vanilla.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Bootstrap</span>
+              <span class="project-tag">Animaciones</span>
+            </div>
+            <button class="btn-view" data-bs-toggle="modal" data-bs-target="#modal6">Ver Proyecto</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Acerca -->
+  <section id="acerca" class="container">
+    <div class="about-section">
+      <div class="about-content">
+        <p class="section-subtitle">Introducción</p>
+        <h2 class="section-title">Acerca de Mí</h2>
+        <p class="about-text">
+          Estudiante de tercer semestre de EBC que está cursando la materia de Programación y arquitectura de aplicaciones
+        </p>
+        <div class="skills">
+          <span class="skill-item">HTML</span>
+          <span class="skill-item">JavaScript</span>
+          <span class="skill-item">Bootstrap</span>
+          <span class="skill-item">Diseño Responsivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="copyright">© 2025 — Diseñado y Desarrollado</p>
+  </footer>
+
+  <!-- Modales -->
+  <div class="modal fade" id="modal1" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">The Coffee Bar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <iframe srcdoc="<!DOCTYPE html><html><body style='display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#fdfbf7;font-family:system-ui;'><div style='text-align:center;'><p style='font-size:3.5rem;margin-bottom:1.5rem;opacity:0.25;font-family:serif;'>☕</p><p style='color:#2f2f2f;font-size:0.85rem;letter-spacing:2px;font-weight:500;'>THE COFFEE BAR</p><p style='font-size:0.8rem;color:#8b7d6b;margin-top:1.5rem;line-height:1.8;'>Carga tu archivo thecoffebar.html<br>para visualizar el proyecto completo</p></div></body></html>"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal2" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Glossier Inspirado</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <iframe srcdoc="<!DOCTYPE html><html><body style='display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#fdfbf7;font-family:system-ui;'><div style='text-align:center;'><p style='font-size:3.5rem;margin-bottom:1.5rem;opacity:0.25;font-family:serif;'>✦</p><p style='color:#2f2f2f;font-size:0.85rem;letter-spacing:2px;font-weight:500;'>GLOSSIER INSPIRADO</p><p style='font-size:0.8rem;color:#8b7d6b;margin-top:1.5rem;line-height:1.8;'>Carga tu archivo index-1.html<br>para visualizar el proyecto completo</p></div></body></html>"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal3" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Menú Interactivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <iframe srcdoc="<!DOCTYPE html><html><body style='display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#fdfbf7;font-family:system-ui;'><div style='text-align:center;'><p style='font-size:3.5rem;margin-bottom:1.5rem;opacity:0.25;font-family:serif;'>○</p><p style='color:#2f2f2f;font-size:0.85rem;letter-spacing:2px;font-weight:500;'>MENÚ INTERACTIVO</p><p style='font-size:0.8rem;color:#8b7d6b;margin-top:1.5rem;line-height:1.8;'>Carga tu archivo index-2.html<br>para visualizar el proyecto completo</p></div></body></html>"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
